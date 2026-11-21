@@ -229,7 +229,7 @@ export class AnonPollService extends Feature {
 				interaction.fields
 					.getTextInputValue("choices")
 					.split("\n")
-					.map((line) => line.trim())
+					.map((line) => line.trim().replace(/^\d+\.\s+/, ""))
 					.filter(Boolean),
 			),
 		);
