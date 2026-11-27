@@ -126,14 +126,6 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - name: Connect to Tailscale VPN
-        uses: tailscale/github-action@v4
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          audience: ${{ secrets.TS_AUDIENCE }}
-          tags: tag:ci
-          ping: ${{ secrets.SSH_HOST }}
-
       - name: Trigger restart
         run: |
           eval $(ssh-agent)
